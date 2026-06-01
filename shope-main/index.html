@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZELVIX | تسوق أكثر. بيع أكثر. نمو معاً.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body class="zelvix-page">
+
+    <!-- ====== Three.js 3D Canvas ====== -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ====== ZELVIX Background ====== -->
+    <div class="zelvix-bg">
+        <div class="gold-orb orb-1"></div>
+        <div class="gold-orb orb-2"></div>
+        <div class="gold-orb orb-3"></div>
+        <div class="grid-floor"></div>
+    </div>
+
+    <!-- ====== ZELVIX Header ====== -->
+    <header class="zelvix-header">
+        <div class="header-left">
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="zelvix-logo">
+                <span class="logo-z">Z</span>
+                <span class="logo-text">ZELVIX</span>
+            </div>
+        </div>
+
+        <div class="header-search">
+            <input type="text" id="search-input" placeholder="ابحث عن منتجات، ماركات وأكثر...">
+            <button id="search-button"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-right">
+            <a href="#" class="header-link">عروض</a>
+            <a href="seller/seller.html" class="header-link">بيع على ZELVIX</a>
+            <a href="auth/login.html" class="header-link btn-login-nav">تسجيل الدخول</a>
+            <a href="auth/register.html" class="header-link btn-register-nav">إنشاء حساب</a>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== Navigation Bar ====== -->
+    <nav class="zelvix-nav">
+        <div class="categories-dropdown">
+            <button class="cat-btn">
+                <i class="fas fa-th-large"></i>
+                <span>الأقسام</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu">
+                <a href="javascript:void(0)" class="category-filter" data-category="clothes">ملابس</a>
+                <a href="javascript:void(0)" class="category-filter" data-category="shoes">أحذية</a>
+                <a href="javascript:void(0)" class="category-filter" data-category="perfumes">عطورات</a>
+                <a href="javascript:void(0)" class="category-filter" data-category="accessories">إكسسوارات</a>
+                <a href="javascript:void(0)" class="category-filter" data-category="electronics">إلكترونيات</a>
+                <a href="javascript:void(0)" class="category-filter" data-category="phone-accessories">إكسسوارات هواتف</a>
+            </div>
+        </div>
+        <a href="javascript:void(0)" class="nav-link">ملابس</a>
+        <a href="javascript:void(0)" class="nav-link">أحذية</a>
+        <a href="javascript:void(0)" class="nav-link">عطورات</a>
+        <a href="javascript:void(0)" class="nav-link">إكسسوارات</a>
+        <a href="javascript:void(0)" class="nav-link">إلكترونيات</a>
+        <a href="javascript:void(0)" class="nav-link">إكسسوارات هواتف</a>
+        <a href="javascript:void(0)" class="nav-link">المزيد</a>
+    </nav>
+
+    <!-- ====== Hero Section ====== -->
+    <section class="zelvix-hero">
+        <div class="hero-content" style="position: relative; z-index: 2;">
+            <h1 class="hero-title">
+                <span class="line-white">تسوق أكثر.</span>
+                <span class="line-white">بيع أكثر.</span>
+                <span class="line-gold">نمو معاً.</span>
+            </h1>
+            <p class="hero-desc">
+                ZELVIX هو السوق الذي يربط<br>
+                آلاف البائعين بملايين العملاء السعداء.
+            </p>
+            <div class="hero-buttons">
+                <a href="#products-target" class="btn-gold">
+                    <span>تسوق الآن</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="auth/register.html" class="btn-outline">
+                    <span>ابدأ البيع</span>
+                </a>
+            </div>
+
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>توصيل سريع</span>
+                    <small>سريع وموثوق</small>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>دفع آمن</span>
+                    <small>100% آمن</small>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo"></i>
+                    <span>إرجاع سهل</span>
+                    <small>بدون متاعب</small>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <span>دعم 24/7</span>
+                    <small>نحن هنا للمساعدة</small>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- ====== Categories Section ====== -->
+    <section class="zelvix-categories" id="categories-target">
+        <div class="section-header">
+            <h2>أفضل الفئات</h2>
+            <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="categories-grid">
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="clothes">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2946/2946513.png" alt="ملابس">
+                </div>
+                <span class="cat-name">ملابس</span>
+                <span class="cat-deal">تشكيلة جديدة</span>
+            </a>
+
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="shoes">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1099/1099672.png" alt="أحذية">
+                </div>
+                <span class="cat-name">أحذية</span>
+                <span class="cat-deal">تجهيز للموسم</span>
+            </a>
+
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="perfumes">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3081/3081840.png" alt="عطورات">
+                </div>
+                <span class="cat-name">عطورات</span>
+                <span class="cat-deal">الأكثر مبيعاً</span>
+            </a>
+
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="accessories">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3225/3225209.png" alt="إكسسوارات">
+                </div>
+                <span class="cat-name">إكسسوارات</span>
+                <span class="cat-deal">أفضل المنتجات</span>
+            </a>
+
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="electronics">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="إلكترونيات">
+                </div>
+                <span class="cat-name">إلكترونيات</span>
+                <span class="cat-deal">خصم حتى 60%</span>
+            </a>
+
+            <a href="javascript:void(0)" class="category-card category-filter" data-category="phone-accessories">
+                <div class="cat-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/644/644458.png" alt="إكسسوارات هواتف">
+                </div>
+                <span class="cat-name">إكسسوارات هواتف</span>
+                <span class="cat-deal">استكشف الكل</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ====== Products Section ====== -->
+    <section class="zelvix-products" id="products-target">
+        <div class="section-header">
+            <h2>المنتجات المميزة</h2>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <p class="loading-text">جاري تحميل المنتجات...</p>
+        </div>
+    </section>
+
+    <!-- ====== Flash Deals ====== -->
+    <section class="flash-deals">
+        <div class="deals-header">
+            <div class="deals-title">
+                <i class="fas fa-bolt"></i>
+                <h2>عروض فلاش</h2>
+                <span class="timer">تنتهي في: 02:45:30</span>
+            </div>
+            <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="deals-grid">
+            <div class="deal-card">
+                <div class="deal-image">
+                    <img src="assets/logo.jpg" alt="Product">
+                    <span class="deal-badge">-70%</span>
+                </div>
+                <div class="deal-info">
+                    <h4>سماعات لاسلكية فاخرة</h4>
+                    <div class="deal-price">
+                        <span class="current-price">$39.99</span>
+                        <span class="old-price">$89.99</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image">
+                    <img src="assets/logo.jpg" alt="Product">
+                    <span class="deal-badge">-50%</span>
+                </div>
+                <div class="deal-info">
+                    <h4>عطر فاخر للمناسبات</h4>
+                    <div class="deal-price">
+                        <span class="current-price">$49.99</span>
+                        <span class="old-price">$99.99</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image">
+                    <img src="assets/logo.jpg" alt="Product">
+                    <span class="deal-badge">-60%</span>
+                </div>
+                <div class="deal-info">
+                    <h4>ساعة ذكية رياضية</h4>
+                    <div class="deal-price">
+                        <span class="current-price">$19.99</span>
+                        <span class="old-price">$49.99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Top Sellers ====== -->
+    <section class="top-sellers">
+        <div class="section-header">
+            <h2>الأكثر مبيعاً</h2>
+            <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+
+        <div class="sellers-grid">
+            <div class="seller-card">
+                <img src="assets/logo.jpg" alt="Product">
+                <h4>حذاء رياضي فاخر</h4>
+                <span class="seller-price">$59.99</span>
+            </div>
+            <div class="seller-card">
+                <img src="assets/logo.jpg" alt="Product">
+                <h4>نظارة شمسية ماركة</h4>
+                <span class="seller-price">$29.99</span>
+            </div>
+            <div class="seller-card">
+                <img src="assets/logo.jpg" alt="Product">
+                <h4>حقيبة يد أنيقة</h4>
+                <span class="seller-price">$45.99</span>
+            </div>
+            <div class="seller-card">
+                <img src="assets/logo.jpg" alt="Product">
+                <h4>جاكيت شتوي دافئ</h4>
+                <span class="seller-price">$79.99</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer class="zelvix-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">ZELVIX</span>
+                <p>تسوق أكثر. بيع أكثر. نمو معاً.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#"><i class="fas fa-th-large"></i> الأقسام</a>
+                <a href="#"><i class="fas fa-percent"></i> عروض</a>
+                <a href="#"><i class="fas fa-shopping-cart"></i> السلة</a>
+                <a href="#"><i class="fas fa-user"></i> حسابي</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>©️ 2024 ZELVIX. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <div id="google_translate_element"></div>
+
+    <!-- ====== Payment Modal ====== -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content payment-card">
+            <div class="modal-header">
+                <h3>الدفع الآمن 💳</h3>
+                <p>أدخل بيانات البطاقة لإتمام الطلب</p>
+            </div>
+            <form id="fake-payment-form">
+                <div class="input-group">
+                    <label>اسم صاحب البطاقة</label>
+                    <input type="text" id="cardName" placeholder="ZELVIX" required>
+                </div>
+                <div id="cart-items"></div>
+                <div class="input-group">
+                    <label>رقم البطاقة</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9101 1121" maxlength="19" required>
+                </div>
+                <div class="flex-gap-10">
+                    <div class="input-group w-60">
+                        <label>تاريخ الانتهاء</label>
+                        <input type="text" id="cardDate" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="input-group w-40">
+                        <label>رمز الـ CVV</label>
+                        <input type="text" id="cardCVV" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="total-bar">
+                    <span>المجموع الكلي:</span>
+                    <span id="final-price-display">0$</span>
+                </div>
+                <button type="submit" class="btn-pay" id="payButton">
+                    <span id="btn-text">تأكيد الدفع والطلب</span>
+                </button>
+                <button type="button" id="closePaymentButton" class="btn-cancel">إلغاء والعودة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====== Three.js 3D Scene with Background Image ====== -->
+    <script>
+        // ===== Three.js 3D Scene with Background Image =====
+        const canvas = document.getElementById('three-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Camera position
+        camera.position.set(0, 0, 5);
+
+        // ===== Load Background Image =====
+        const textureLoader = new THREE.TextureLoader();
+        const bgTexture = textureLoader.load('assets/zelvix-hero-bg.jpg');
+
+        // Create background plane
+        const bgGeometry = new THREE.PlaneGeometry(16, 9);
+        const bgMaterial = new THREE.MeshBasicMaterial({ 
+            map: bgTexture,
+            transparent: true,
+            opacity: 0.9
+        });
+        const bgPlane = new THREE.Mesh(bgGeometry, bgMaterial);
+        bgPlane.position.z = -5;
+        scene.add(bgPlane);
+
+        // ===== Lighting =====
+        const ambientLight = new THREE.AmbientLight(0xd4af37, 0.4);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xd4af37, 1.5, 30);
+        pointLight1.position.set(5, 5, 5);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0xffaa00, 1, 30);
+        pointLight2.position.set(-5, -3, -5);
+        scene.add(pointLight2);
+
+        // ===== Gold Particles =====
+        const particlesGeo = new THREE.BufferGeometry();
+        const particlesCount = 300;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 20;
+        }
+
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMat = new THREE.PointsMaterial({
+            size: 0.08,
+            color: 0xd4af37,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(particles);
+
+        // ===== Floating Gold Orbs =====
+        const orbs = [];
+        const orbColors = [0xd4af37, 0xc9a84c, 0xffd700, 0xb8941f];
+
+        for (let i = 0; i < 8; i++) {
+            const orbGeo = new THREE.SphereGeometry(0.1 + Math.random() * 0.2, 16, 16);
+            const orbMat = new THREE.MeshStandardMaterial({
+                color: orbColors[i % orbColors.length],
+                metalness: 1,
+                roughness: 0.1,
+                emissive: orbColors[i % orbColors.length],
+                emissiveIntensity: 0.5,
+                transparent: true,
+                opacity: 0.7
+            });
+            const orb = new THREE.Mesh(orbGeo, orbMat);
+            orb.position.set(
+                (Math.random() - 0.5) * 12,
+                (Math.random() - 0.5) * 8,
+                (Math.random() - 0.5) * 5
+            );
+            orb.userData = {
+                speedY: 0.002 + Math.random() * 0.005,
+                speedX: 0.001 + Math.random() * 0.003,
+                offset: Math.random() * Math.PI * 2
+            };
+            orbs.push(orb);
+            scene.add(orb);
+        }
+
+        // ===== Animation Loop =====
+        let time = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            // Animate background
+            bgPlane.position.x = Math.sin(time * 0.1) * 0.2;
+            bgPlane.position.y = Math.cos(time * 0.1) * 0.1;
+
+            // Animate particles
+            particles.rotation.y = time * 0.02;
+            particles.position.y = Math.sin(time * 0.3) * 0.3;
+
+            // Animate orbs
+            orbs.forEach((orb) => {
+                orb.position.y += Math.sin(time + orb.userData.offset) * orb.userData.speedY;
+                orb.position.x += Math.cos(time + orb.userData.offset) * orb.userData.speedX;
+                orb.material.emissiveIntensity = 0.3 + Math.sin(time * 2 + orb.userData.offset) * 0.3;
+            });
+
+            // Camera gentle movement
+            camera.position.x = Math.sin(time * 0.15) * 0.3;
+            camera.position.y = Math.cos(time * 0.1) * 0.2;
+            camera.lookAt(0, 0, 0);
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // ===== Resize Handler =====
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+    <!-- ====== Scripts ====== -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ar',
+                includedLanguages: 'en,fr,es,de,it,tr,zh,ja,ko,ru',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

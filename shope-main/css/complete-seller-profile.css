@@ -1,0 +1,487 @@
+/* ===== ZELVIX Complete Seller Profile - Dark Gold Theme ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #0a0e1a;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    direction: rtl;
+}
+
+/* ===== Three.js Canvas ===== */
+#three-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== Background ===== */
+.zelvix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0e1a 0%, #0d1321 50%, #0a0e1a 100%);
+}
+
+.gold-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    animation: orbFloat 8s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #d4af37, transparent);
+    top: 10%;
+    left: 10%;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #c9a84c, transparent);
+    bottom: 20%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+/* ===== Main Content ===== */
+.profile-container-3d {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.profile-card-3d {
+    background: rgba(15, 20, 35, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 24px;
+    padding: 40px 35px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(212, 175, 55, 0.1);
+    position: relative;
+    overflow: hidden;
+    animation: cardAppear 0.8s ease-out;
+}
+
+.profile-card-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d4af37, #c9a84c, #b8941f, #d4af37);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Logo ===== */
+.profile-logo-3d {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-main {
+    color: #fff;
+}
+
+.logo-accent {
+    color: #d4af37;
+    position: relative;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.logo-accent::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #d4af37, #c9a84c, #b8941f);
+    border-radius: 2px;
+}
+
+/* ===== Header ===== */
+.profile-header-3d {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header-icon-3d {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #d4af37, #c9a84c, #b8941f);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.header-icon-3d svg {
+    width: 32px;
+    height: 32px;
+    color: #0a0e1a;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.profile-title-3d {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.profile-subtitle-3d {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+}
+
+/* ===== Form Inputs ===== */
+.profile-form-3d {
+    margin-bottom: 25px;
+}
+
+.input-group-3d {
+    margin-bottom: 22px;
+}
+
+.input-group-3d label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+}
+
+.input-group-3d label svg {
+    width: 20px;
+    height: 20px;
+    color: #d4af37;
+}
+
+.input-wrapper-3d {
+    position: relative;
+}
+
+.input-field-3d {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: 'Cairo', sans-serif;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    outline: none;
+    color: #fff;
+}
+
+.input-field-3d:focus {
+    border-color: #d4af37;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1), 0 4px 15px rgba(212, 175, 55, 0.1);
+    transform: translateY(-2px);
+}
+
+.input-field-3d::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+}
+
+.input-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af37, #c9a84c, #b8941f);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.input-field-3d:focus ~ .input-glow {
+    width: 90%;
+}
+
+.flex-gap-10 {
+    display: flex;
+    gap: 10px;
+}
+
+.w-60 { flex: 1.5; }
+.w-40 { flex: 1; }
+
+/* ===== Stripe Section ===== */
+.stripe-section-3d {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(201, 168, 76, 0.05) 100%);
+    border-radius: 16px;
+    border: 2px dashed rgba(212, 175, 55, 0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stripe-section-3d:hover {
+    border-color: #d4af37;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(201, 168, 76, 0.08) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+}
+
+.stripe-btn-3d {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d4af37, #c9a84c, #b8941f);
+    color: #0a0e1a;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.stripe-btn-3d:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.stripe-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.stripe-status-3d {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #e74c3c;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* ===== Submit Button ===== */
+.submit-btn-3d {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #d4af37, #c9a84c, #b8941f);
+    color: #0a0e1a;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.submit-btn-3d:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+}
+
+.submit-btn-3d:active {
+    transform: translateY(-1px);
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.submit-btn-3d:hover .btn-shine {
+    left: 100%;
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== Progress Steps ===== */
+.progress-steps-3d {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+}
+
+.step.active .step-circle {
+    background: linear-gradient(135deg, #d4af37, #c9a84c, #b8941f);
+    color: #0a0e1a;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    border-color: transparent;
+}
+
+.step-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.step.active .step-label {
+    color: #d4af37;
+}
+
+.step-line {
+    width: 30px;
+    height: 2px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 1px;
+    position: relative;
+    top: -14px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .profile-card-3d {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    .profile-title-3d {
+        font-size: 22px;
+    }
+    .header-icon-3d {
+        width: 60px;
+        height: 60px;
+    }
+    .stripe-btn-3d {
+        font-size: 13px;
+        padding: 12px 18px;
+    }
+    .progress-steps-3d {
+        gap: 4px;
+    }
+    .step-label {
+        font-size: 10px;
+    }
+    .step-line {
+        width: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .profile-card-3d {
+        padding: 25px 15px;
+    }
+    .profile-logo-3d {
+        font-size: 24px;
+    }
+}
